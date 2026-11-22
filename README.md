@@ -1,6 +1,6 @@
 # Microserv Store
 
-> **Atualização de 12/11:** as correções publicadas por B passaram no aceite de 40 testes em Compose e Kind. Os seis pipelines Jenkins executaram teste, build, publicação no Docker Hub e deploy no Kind; o job raiz nº 3 passou na integração. Consulte [estado e evidências](docs/site/docs/status.md) para commits, digests e limitações, e [HANDOFF-PESSOA-B.md](HANDOFF-PESSOA-B.md) para o roteiro original. O deploy EKS ainda não foi executado. Não criar commits da Pessoa A nos repositórios de B.
+> **Atualização de 22/11:** o deploy dos seis serviços no EKS foi executado pelo Jenkins em 13/11. Após a pausa autorizada em 14/11, Yuri autorizou a retomada completa em 22/11; smoke e 40 verificações passaram novamente. Dois workers `t3a.medium`, Jenkins `t3a.small`, RDS, Redis/RabbitMQ e observabilidade estão em operação. O Gateway continua privado; definir o acesso do professor. Consulte [retomada e aceite](https://microserv-1.github.io/store-docs-a/aws-resume/), [documentação pública](https://microserv-1.github.io/store-docs-a/) e [pendências finais](PENDENCIAS-FINAIS.md). Não criar commits da Pessoa A nos repositórios de B.
 
 Projeto acadêmico de Platforms, Microservices, DevOps and APIs — 2026.
 

@@ -1,27 +1,37 @@
 # Decisões finais — Yuri Henrique e Gustavo Lina
 
-**Conferência em 18/11:** a pausa foi revalidada na AWS. EKS/NAT e
-armazenamento continuam cobrando; o RDS pode reiniciar em 21/11 às 12h08 BRT.
-O [plano concreto de encerramento e retenção](https://microserv-1.github.io/store-docs-a/aws-final-review/)
-fica como referência: Yuri decidiu **manter a pausa e os dados preservados**
-enquanto aguarda o teste do professor. Nenhuma exclusão ou retomada foi autorizada.
-O [roteiro da avaliação](https://microserv-1.github.io/store-docs-a/teacher-evaluation/)
-está preparado; falta definir horário e forma de acesso. Jenkins pode ficar
-parado se a avaliação for somente das APIs.
+**Conferência em 22/11:** Yuri autorizou a retomada completa. Dois workers
+`t3a.medium`, Jenkins `t3a.small`, RDS e dependências estão em operação.
+Smoke e 40 verificações reais passaram. O [registro de retomada](https://microserv-1.github.io/store-docs-a/aws-resume/)
+contém evidências e commits dos serviços; o [site de A](https://microserv-1.github.io/store-docs-a/)
+foi atualizado, publicado e conferido com HTTP 200. O build estrito e o
+workflow Pages `45062281508` passaram no commit de documentação `2a21bf3`.
+Consulta autenticada ao Jenkins preservado confirmou o deploy do build nº 4
+(`SUCCESS`, `DEPLOY_EKS=true`, seis rollouts) e distinguiu o nº 5, somente
+validação. Nenhum build novo foi disparado para essa conferência.
 
-Estado em 14/11/2026. A bateria técnica foi validada no EKS. Yuri confirmou
-os nomes, pediu vídeo sem narração e autorizou a pausa da AWS, que foi
-executada preservando RDS, volume RabbitMQ e disco Jenkins.
+A pausa de 14/11 e a consulta de 18/11 são históricas. Nenhuma exclusão,
+novo teste de carga ou publicação pública do Gateway foi executada. O
+[roteiro da avaliação](https://microserv-1.github.io/store-docs-a/teacher-evaluation/)
+está preparado; falta definir horário e forma de acesso. A API permanece
+privada por ClusterIP. O túnel usado no aceite foi encerrado ao final.
 
-## 1. AWS: pausa confirmada
+## 1. AWS: retomada confirmada, acesso do professor pendente
 
-Workers zerados/terminados, RDS e EC2 Jenkins parados. O [registro de pausa e
-retomada](https://microserv-1.github.io/store-docs-a/aws-pause/) contém evidências.
-As outras opções abaixo exigem nova autorização; a pausa não encerra custos.
+Dois workers Ready, Jenkins healthy e sem modo quieto/fila, RDS available,
+RabbitMQ com uma réplica saudável e seis APIs disponíveis no cluster.
+O guard conferiu as três EC2 previstas, sem autoscaler de nós. Não é
+monitoramento contínuo nem consulta de fatura. O HPA pode ajustar pods,
+mas o teto do grupo de workers continua em dois.
+
+Falta escolher demonstração ao vivo, identidade AWS individual restrita ou
+URL HTTPS pública. Uma nova publicação pública precisa de plano de acesso,
+estimativa de custo e autorização próprios; a retomada não a autoriza.
+Pausar ou encerrar depois da avaliação também depende da decisão de Yuri.
 
 | Opção | Consequência | Estimativa fixa futura |
 |---|---|---:|
-| Manter ligada | Aplicação disponível pelo túnel autorizado para avaliação | US$ 0,287/h; US$ 6,89/dia |
+| Manter ligada (estado de 22/11) | Aplicação no EKS; abrir o acesso combinado com o avaliador | US$ 0,287/h; US$ 6,89/dia |
 | Pausar workers, RDS e Jenkins | Aplicação indisponível; dados preservados e retomada necessária | Cerca de US$ 0,161/h; US$ 3,86/dia, estimativa conservadora |
 | Encerrar definitivamente | Excluir infraestrutura e decidir/apagar dados, volumes e snapshots exclusivos | Exige auditoria de itens retidos; não prometer custo zero antes dela |
 
@@ -54,15 +64,20 @@ de apoio à apresentação estão preparados.
 ## 4. AWS Pricing Calculator
 
 A estimativa rastreável já existe: US$ 209,54 por 730h e US$ 20,67 por 72h
-futuras, antes de variáveis. Falta o link/exportação emitido pelo Calculator.
+futuras, antes de variáveis, com tarifas arquivadas em 13/11. Falta o
+link/exportação emitido pelo Calculator. Isso não comprova saldo no teto
+original de US$ 20, nem desconta os gastos anteriores da infraestrutura.
 Yuri pediu o passo a passo para preencher manualmente; ele está nos
 [parâmetros preparados](https://microserv-1.github.io/store-docs-a/calculator-inputs/).
 Fornecer o link/exportação depois de preencher. Não é preciso criar recursos
-AWS para usar o Calculator, nem retomar a aplicação pausada.
+AWS ou manter a aplicação ligada para usar o Calculator. As ferramentas
+locais de controle do navegador falharam; não há exportação oficial criada.
 
 ## 5. Documentação de Gustavo
 
-Gustavo deve atualizar seu próprio `store-docs-b` com a implantação real,
+Na consulta de 22/11, o último commit remoto de `store-docs-b` ainda era
+`f241aa2cf8d385098e604f4920f3f5fee33ef544`, de 12/11. Gustavo deve atualizar
+seu próprio site com a implantação real,
 máquinas menores e evidências da rodada final. As instruções resumidas estão
 em [FECHAMENTO-PESSOA-B.md](FECHAMENTO-PESSOA-B.md). Não é necessária mudança
 de código em Product, Order ou Exchange conforme os testes atuais. A não
